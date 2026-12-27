@@ -28,5 +28,12 @@ class MockClassTests: MockoloTestCase {
                dstContent: klassInitLongerMock,
                declType: .classType)
     }
-}
 
+    func testACLAfterOtherModifiers() {
+        verify(srcContent: classWithACLAfterOtherModifiers._source,
+               dstContent: classWithACLAfterOtherModifiers.expected._source,
+               declType: .classType)
+        verify(srcContent: protocolWithACLAfterOtherModifiers,
+               dstContent: protocolWithACLAfterOtherModifiersMock)
+    }
+}

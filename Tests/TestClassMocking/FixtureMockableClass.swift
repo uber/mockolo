@@ -206,3 +206,54 @@ public class LowMock: Low {
     }
 }
 """
+
+@Fixture enum classWithACLAfterOtherModifiers {
+    /// @mockable
+    public class Foo {
+        required public init(arg: String) {}
+        dynamic public func bar() {}
+    }
+
+    @Fixture enum expected {
+        public class FooMock: Foo {
+            required public init(arg: String = "") {
+                super.init(arg: arg)
+            }
+
+
+            public private(set) var barCallCount = 0
+            public var barHandler: (() -> ())?
+            public override func bar() {
+                barCallCount += 1
+                if let barHandler = barHandler {
+                    barHandler()
+                }
+                
+            }
+        }
+    }
+}
+
+let protocolWithACLAfterOtherModifiers = """
+/// @mockable
+nonisolated public protocol Foo {
+    func bar()
+}
+"""
+
+let protocolWithACLAfterOtherModifiersMock = """
+public class FooMock: Foo {
+    public init() { }
+
+
+    public private(set) var barCallCount = 0
+    public var barHandler: (() -> ())?
+    public func bar() {
+        barCallCount += 1
+        if let barHandler = barHandler {
+            barHandler()
+        }
+        
+    }
+}
+"""
