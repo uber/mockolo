@@ -53,7 +53,7 @@ extension DeclModifierListSyntax {
                         .keyword(.open):
                     return token.text
                 default:
-                    return ""
+                    continue
                 }
             }
         }
