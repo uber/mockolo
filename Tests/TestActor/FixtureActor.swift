@@ -5,7 +5,8 @@
         var bar: Int { get }
     }
 
-    @Fixture enum expected {
+    @Fixture(includesConcurrencyHelpers: true)
+    enum expected {
         actor FooMock: Foo {
             init() { }
             init(bar: Int = 0) {
@@ -46,7 +47,8 @@
         func baz(arg: String) async -> Int
     }
 
-    @Fixture enum expected {
+    @Fixture(includesConcurrencyHelpers: true)
+    enum expected {
         actor FooMock: Foo {
             init() { }
             init(bar: Int = 0) {
