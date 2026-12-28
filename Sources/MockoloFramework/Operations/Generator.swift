@@ -175,7 +175,7 @@ public func generate(sourceDirs: [String],
     signpost_begin(name: "Write results")
     log("Write the mock results and import lines to", outputFilePath, level: .info)
 
-    let needsConcurrencyHelpers = resolvedEntities.contains { $0.requiresSendable }
+    let needsConcurrencyHelpers = resolvedEntities.contains { $0.requiresSendable || $0.inheritsActorProtocol }
 
     let imports = handleImports(pathToImportsMap: pathToImportsMap,
                                 customImports: customImports + (needsConcurrencyHelpers ? ["Foundation"] : []),
